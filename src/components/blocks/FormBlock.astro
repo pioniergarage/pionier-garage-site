@@ -8,19 +8,40 @@ import { localized } from "../../utils/utils";
 type Props = BlockProps<"form">;
 
 const { url, style } = Astro.props;
-const formUrl = url?.replace(/^https:\/\/tally\.so\/embed\//, "https://tally.so/r/");
+const formUrl = url && URL.canParse(url) ? new URL(url) : null;
+if (formUrl?.origin === "https://tally.so") {
+  formUrl.pathname = formUrl.pathname.replace(/^\/embed\//, "/r/");
+  for (const option of ["alignLeft", "hideTitle", "transparentBackground", "dynamicHeight"]) {
+    formUrl.searchParams.delete(option);
+  }
+}
+
+const locale = getLocale(Astro.currentLocale);
 const labels = {
-  de: { privacy: "Datenschutzhinweise", open: "Formular bei Tally öffnen" },
-  en: { privacy: "Privacy notice", open: "Open form on Tally" },
-  fr: { privacy: "Politique de confidentialité", open: "Ouvrir le formulaire sur Tally" },
-}[getLocale(Astro.currentLocale)];
+  de: {
+    notice: "Beim Öffnen des Formulars erhält Tally deine IP-Adresse.",
+    privacy: "Datenschutzhinweise zum Formular",
+    open: "Formular bei Tally öffnen",
+  },
+  en: {
+    notice: "Tally receives your IP address when you open the form.",
+    privacy: "Privacy information for this form",
+    open: "Open form on Tally",
+  },
+  fr: {
+    notice: "Tally reçoit votre adresse IP à l’ouverture du formulaire.",
+    privacy: "Protection des données du formulaire",
+    open: "Ouvrir le formulaire sur Tally",
+  },
+}[locale];
 ---
 
-{formUrl && (
+{formUrl?.origin === "https://tally.so" && (
   <section class={twMerge(sectionVariants(style), style.className, "p-5")}>
-    <div class="mx-auto flex max-w-3xl flex-wrap items-center gap-4">
-      <a class="underline" href={localized("privacy", Astro.currentLocale)}>{labels.privacy}</a>
-      <a class="underline" href={formUrl} rel="noreferrer">{labels.open}</a>
-    </div>
+    <p>
+      {labels.notice}{" "}
+      <a class="underline" href={localized("privacy", locale)}>{labels.privacy}</a>
+    </p>
+    <a class="underline" href={formUrl.href} rel="noreferrer">{labels.open}</a>
   </section>
 )}
