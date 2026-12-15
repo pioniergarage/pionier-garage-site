@@ -106,10 +106,8 @@
       }
     },
     {
-      "type": "embed",
-      "url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
-      "width": "800",
-      "height": "600",
+      "type": "rich-text",
+      "content": "[Open the example video on YouTube](https://www.youtube.com/watch?v=dQw4w9WgXcQ)",
       "style": {
         "alignment": "left",
         "size": "full"
