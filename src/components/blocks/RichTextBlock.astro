@@ -8,6 +8,7 @@ import { sectionVariants } from "../../styles/style-mapping";
 type Props = BlockProps<"rich-text">;
 
 const { content, style } = Astro.props;
+const isLegalPage = /\/(imprint|privacy)\/?$/.test(Astro.url.pathname);
 
 const sectionClasses = sectionVariants({
   alignment: style?.alignment,
@@ -20,6 +21,30 @@ const rawHtml = await marked.parse(content || "");
 const sanitizedHtml = DOMPurify.sanitize(rawHtml);
 ---
 
-<section class={sectionClasses}>
+<section class:list={[sectionClasses, { "legal-copy": isLegalPage }]}>
   <RichTextRenderer content={content} style={style} html={sanitizedHtml} />
 </section>
+
+<style>
+  .legal-copy {
+    width: 100%;
+    max-width: 54rem;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .legal-copy :global(h1) {
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+  }
+
+  .legal-copy :global(h2) {
+    font-family: var(--font-body);
+    font-size: clamp(1.25rem, 5vw, 1.85rem);
+    text-transform: none;
+  }
+
+  .legal-copy :global(a) {
+    color: #80caff;
+  }
+</style>
