@@ -20,7 +20,7 @@
       "type": "hero"
     },
     {
-      "content": "# From Ideas to Impact",
+      "content": "\n# From Ideas to Impact",
       "style": {
         "alignment": "center",
         "size": "full"
@@ -28,7 +28,7 @@
       "type": "rich-text"
     },
     {
-      "content": "Founded in 2008 at the Karlsruhe Institute of Technology, PionierGarage e.V. is a student-led entrepreneurship initiative dedicated to empowering the next generation of founders.  \nThrough startup competitions, workshops, founder talks, international startup tours, and a community of ambitious individuals, we bridge the gap between academic education and real-world entrepreneurship.",
+      "content": "\nFounded in 2008 at the Karlsruhe Institute of Technology, PionierGarage e.V. is a student-led entrepreneurship initiative dedicated to empowering the next generation of founders.  \nThrough startup competitions, workshops, founder talks, international startup tours, and a community of ambitious individuals, we bridge the gap between academic education and real-world entrepreneurship.",
       "style": {
         "alignment": "left",
         "size": "full"
@@ -99,7 +99,7 @@
       "type": "columns"
     },
     {
-      "content": "> ```\n> Recipient: PionierGarage e.V.\n> IBAN: DE46 6605 0101 0108 1409 55\n> Payment reference: Unrestricted donation to PionierGarage e.V.\n> ```",
+      "content": "> ```\n>\n> Recipient: PionierGarage e.V.\n> IBAN: DE46 6605 0101 0108 1409 55\n> Payment reference: Unrestricted donation to PionierGarage e.V.\n>\n> ```",
       "style": {
         "alignment": "center",
         "size": "full"
