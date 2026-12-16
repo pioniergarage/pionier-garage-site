@@ -5,7 +5,7 @@
   "layout": "../layouts/PageLayout.astro",
   "blocks": [
     {
-      "title": "Invest in the Founders of Tomorrow",
+      "title": "Invest in Future Founders",
       "image": "/src/assets/home_hero_desktop.png",
       "mobileImage": "/src/assets/home_hero_mobile.png",
       "style": {
@@ -18,14 +18,6 @@
         "alignment": "center"
       },
       "type": "hero"
-    },
-    {
-      "content": "Help us empower young entrepreneurs, foster innovation, and shape the future of Karlsruhe’s startup ecosystem.",
-      "style": {
-        "alignment": "left",
-        "size": "full"
-      },
-      "type": "rich-text"
     },
     {
       "content": "# From Ideas to Impact",
