@@ -28,7 +28,7 @@
       "type": "rich-text"
     },
     {
-      "content": "PionierGarage e.V. wurde 2008 am Karlsruher Institut für Technologie (KIT) gegründet und ist eine studentische Gründungsinitiative, die sich der Förderung der nächsten Generation von Gründerinnen und Gründern widmet.\n\nDurch Startup-Wettbewerbe, Workshops, Gründervorträge, internationale Startup-Touren und eine Gemeinschaft ambitionierter Menschen schlagen wir die Brücke zwischen akademischer Ausbildung und gelebtem Unternehmertum.",
+      "content": "PionierGarage e.V. wurde 2008 am Karlsruher Institut für Technologie (KIT) gegründet und ist eine studentische Gründungsinitiative, die sich der Förderung der nächsten Generation von Gründerinnen und Gründern widmet.  \nDurch Startup-Wettbewerbe, Workshops, Gründervorträge, internationale Startup-Touren und eine Gemeinschaft ambitionierter Menschen schlagen wir die Brücke zwischen akademischer Ausbildung und gelebtem Unternehmertum.",
       "style": {
         "alignment": "left",
         "size": "full"
@@ -101,7 +101,7 @@
     {
       "content": "# Jetzt spenden",
       "style": {
-        "alignment": "left",
+        "alignment": "center",
         "size": "full"
       },
       "type": "rich-text"
