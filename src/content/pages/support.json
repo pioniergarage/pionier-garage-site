@@ -11,7 +11,7 @@
       "mobileImage": "/src/assets/home_hero_mobile.png",
       "style": {
         "alignment": "center",
-        "size": "half"
+        "size": "full"
       },
       "titleStyle": {
         "size": "large",
