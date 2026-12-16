@@ -107,7 +107,7 @@
       "type": "rich-text"
     },
     {
-      "content": "> Bénéficiaire : PionierGarage e.V.  \n> IBAN : DE46 6605 0101 0108 1409 55  \n> Motif du virement : Zweckungebundene Spende an PionierGarage e.V.",
+      "content": "> Bénéficiaire : PionierGarage e.V.  \n> IBAN : DE46 6605 0101 0108 1409 55  \n> Motif du virement : Spende ohne Zweckbindung PionierGarage e.V.",
       "style": {
         "alignment": "center",
         "size": "full"
