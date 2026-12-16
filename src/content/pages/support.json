@@ -37,7 +37,7 @@
       "type": "rich-text"
     },
     {
-      "content": "Founded in 2008 at the Karlsruhe Institute of Technology (KIT), PionierGarage e.V. is a student-led entrepreneurship initiative dedicated to empowering the next generation of founders.\n\nThrough startup competitions, workshops, founder talks, international startup tours, and a community of ambitious individuals, we bridge the gap between academic education and real-world entrepreneurship.\n\nWe believe that everyone with curiosity, ambition, and the willingness to take initiative should have the opportunity to explore entrepreneurship.",
+      "content": "Founded in 2008 at the Karlsruhe Institute of Technology, PionierGarage e.V. is a student-led entrepreneurship initiative dedicated to empowering the next generation of founders.\n\nThrough startup competitions, workshops, founder talks, international startup tours, and a community of ambitious individuals, we bridge the gap between academic education and real-world entrepreneurship.",
       "style": {
         "alignment": "left",
         "size": "full"
@@ -110,7 +110,7 @@
     {
       "content": "> ```\n> Recipient: PionierGarage e.V.\n> IBAN: DE46 6605 0101 0108 1409 55\n> Payment reference: Unrestricted donation to PionierGarage e.V.\n> ```",
       "style": {
-        "alignment": "left",
+        "alignment": "center",
         "size": "full"
       },
       "type": "rich-text"
