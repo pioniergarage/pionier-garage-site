@@ -1,5 +1,5 @@
 {
-  "title": "Support",
+  "title": "Support Us",
   "language": "EN",
   "slug": "/support",
   "layout": "../layouts/PageLayout.astro",
@@ -97,6 +97,14 @@
         "size": "full"
       },
       "type": "columns"
+    },
+    {
+      "content": "# Donate",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "rich-text"
     },
     {
       "content": "> ```\n>\n> Recipient: PionierGarage e.V.\n> IBAN: DE46 6605 0101 0108 1409 55\n> Payment reference: Unrestricted donation to PionierGarage e.V.\n>\n> ```",
