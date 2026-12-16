@@ -101,7 +101,7 @@
     {
       "content": "# Donate",
       "style": {
-        "alignment": "left",
+        "alignment": "center",
         "size": "full"
       },
       "type": "rich-text"
