@@ -1,0 +1,36 @@
+{
+  "title": "Support",
+  "language": "EN",
+  "slug": "/support",
+  "layout": "../layouts/PageLayout.astro",
+  "blocks": [
+    {
+      "content": "Would you like to support PionierGarage with a donation?",
+      "style": {
+        "alignment": "center",
+        "size": "full"
+      },
+      "type": "rich-text"
+    },
+    {
+      "content": "Recipient: PionierGarage e.V.  \nIBAN: DE46 6605 0101 0108 1409 55  \nPayment reference: Unrestricted donation to PionierGarage e.V.",
+      "style": {
+        "alignment": "center",
+        "size": "full"
+      },
+      "type": "rich-text"
+    },
+    {
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "titleStyle": {
+        "size": "large",
+        "color": "accent-red",
+        "alignment": "left"
+      },
+      "type": "hero"
+    }
+  ]
+}
