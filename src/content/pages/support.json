@@ -5,12 +5,20 @@
   "layout": "../layouts/PageLayout.astro",
   "blocks": [
     {
-      "content": "Would you like to support PionierGarage with a donation?",
+      "title": "Donate!",
+      "subtitle": "Would you like to support PionierGarage with a donation?",
+      "image": "/src/assets/home_hero_desktop.png",
+      "mobileImage": "/src/assets/home_hero_mobile.png",
       "style": {
         "alignment": "center",
-        "size": "full"
+        "size": "half"
       },
-      "type": "rich-text"
+      "titleStyle": {
+        "size": "large",
+        "color": "accent-pink",
+        "alignment": "center"
+      },
+      "type": "hero"
     },
     {
       "content": "Recipient: PionierGarage e.V.  \nIBAN: DE46 6605 0101 0108 1409 55  \nPayment reference: Unrestricted donation to PionierGarage e.V.",
@@ -19,18 +27,6 @@
         "size": "full"
       },
       "type": "rich-text"
-    },
-    {
-      "style": {
-        "alignment": "left",
-        "size": "full"
-      },
-      "titleStyle": {
-        "size": "large",
-        "color": "accent-red",
-        "alignment": "left"
-      },
-      "type": "hero"
     }
   ]
 }
