@@ -6,7 +6,6 @@
   "blocks": [
     {
       "title": "Invest in the Founders of Tomorrow",
-      "subtitle": "Great ideas deserve the opportunity to become reality.",
       "image": "/src/assets/home_hero_desktop.png",
       "mobileImage": "/src/assets/home_hero_mobile.png",
       "style": {
@@ -21,7 +20,7 @@
       "type": "hero"
     },
     {
-      "content": "## Help us empower young entrepreneurs, foster innovation, and shape the future of Karlsruhe’s startup ecosystem.",
+      "content": "### Help us empower young entrepreneurs, foster innovation, and shape the future of Karlsruhe’s startup ecosystem.",
       "style": {
         "alignment": "left",
         "size": "full"
