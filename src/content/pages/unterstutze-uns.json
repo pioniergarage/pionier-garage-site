@@ -107,7 +107,7 @@
       "type": "rich-text"
     },
     {
-      "content": "```\nEmpfänger: PionierGarage e.V.\nIBAN: DE46 6605 0101 0108 1409 55\nVerwendungszweck: Zweckungebundene Spende an PionierGarage e.V.\n```",
+      "content": "> ```\n> Empfänger: PionierGarage e.V.\n> IBAN: DE46 6605 0101 0108 1409 55\n> Verwendungszweck: Zweckungebundene Spende an PionierGarage e.V.\n> ```",
       "style": {
         "alignment": "center",
         "size": "full"
