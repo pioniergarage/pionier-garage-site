@@ -6,7 +6,6 @@
   "layout": "../layouts/PageLayout.astro",
   "blocks": [
     {
-      "type": "hero",
       "image": "/src/assets/PG_Hero_Desktop_New.png",
       "mobileImage": "/src/assets/PG_Hero_Mobile_new.png",
       "button": {
@@ -21,26 +20,26 @@
         "size": "xlarge",
         "color": "accent-red",
         "alignment": "center"
-      }
+      },
+      "type": "hero"
     },
     {
-      "type": "spacer",
       "size": "20px",
       "style": {
-        "alignment": "left",
+        "alignment": "center",
         "size": "full"
-      }
+      },
+      "type": "spacer"
     },
     {
-      "type": "rich-text",
       "content": "### Where technology meets entrepreneurship. Shaping founders since 2008.\n\n",
       "style": {
         "alignment": "center",
         "size": "full"
-      }
+      },
+      "type": "rich-text"
     },
     {
-      "type": "custom-block",
       "component": "EcosystemOverview",
       "props": {
         "showContact": false
@@ -48,18 +47,18 @@
       "style": {
         "alignment": "center",
         "size": "full"
-      }
+      },
+      "type": "custom-block"
     },
     {
-      "type": "rich-text",
       "content": "### Our Best Startups\n\n",
       "style": {
         "alignment": "left",
         "size": "full"
-      }
+      },
+      "type": "rich-text"
     },
     {
-      "type": "custom-block",
       "component": "StartupLogos",
       "props": {
         "showContact": false
@@ -67,26 +66,26 @@
       "style": {
         "alignment": "left",
         "size": "full"
-      }
+      },
+      "type": "custom-block"
     },
     {
-      "type": "spacer",
       "size": "80px",
       "style": {
         "alignment": "left",
         "size": "full"
-      }
+      },
+      "type": "spacer"
     },
     {
-      "type": "rich-text",
       "content": "### Our Projects\n\n",
       "style": {
         "alignment": "left",
         "size": "full"
-      }
+      },
+      "type": "rich-text"
     },
     {
-      "type": "highlight-cards",
       "items": [
         {
           "image": "/src/assets/GROW_highlight-1.png",
@@ -108,28 +107,28 @@
         }
       ],
       "style": {
-        "alignment": "left",
+        "alignment": "center",
         "size": "full"
-      }
+      },
+      "type": "highlight-cards"
     },
     {
-      "type": "spacer",
       "size": "80px",
       "style": {
         "alignment": "left",
         "size": "full"
-      }
+      },
+      "type": "spacer"
     },
     {
-      "type": "rich-text",
       "content": "### Our Partners and Sponsors\n\n",
       "style": {
         "alignment": "left",
         "size": "full"
-      }
+      },
+      "type": "rich-text"
     },
     {
-      "type": "custom-block",
       "component": "SponsorBlock",
       "props": {
         "showContact": false
@@ -137,18 +136,18 @@
       "style": {
         "alignment": "left",
         "size": "full"
-      }
+      },
+      "type": "custom-block"
     },
     {
-      "type": "spacer",
       "size": "80px",
       "style": {
         "alignment": "left",
         "size": "full"
-      }
+      },
+      "type": "spacer"
     },
     {
-      "type": "faq",
       "items": [
         {
           "question": "Do I need an idea to get involved with you?",
@@ -174,15 +173,16 @@
       "style": {
         "alignment": "center",
         "size": "full"
-      }
+      },
+      "type": "faq"
     },
     {
-      "type": "spacer",
       "size": "80px",
       "style": {
         "alignment": "left",
         "size": "full"
-      }
+      },
+      "type": "spacer"
     }
   ]
 }
