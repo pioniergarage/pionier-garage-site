@@ -107,7 +107,7 @@
         }
       ],
       "style": {
-        "alignment": "left",
+        "alignment": "center",
         "size": "full"
       },
       "type": "highlight-cards"
