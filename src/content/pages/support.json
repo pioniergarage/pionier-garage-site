@@ -128,6 +128,16 @@
         "className": "bg-secondary"
       },
       "type": "separator"
+    },
+    {
+      "size": "1px",
+      "direction": "horizontal",
+      "style": {
+        "alignment": "left",
+        "size": "full",
+        "className": "bg-secondary"
+      },
+      "type": "separator"
     }
   ]
 }
