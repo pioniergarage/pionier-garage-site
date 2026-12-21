@@ -56,7 +56,7 @@
           "width": "1/4",
           "blocks": [
             {
-              "content": "18  \nYears of impact",
+              "content": "# 18  \nYears of impact",
               "style": {
                 "alignment": "center",
                 "size": "full"
@@ -69,7 +69,7 @@
           "width": "1/4",
           "blocks": [
             {
-              "content": "50+  \nActive members",
+              "content": "# 50+  \nActive members",
               "style": {
                 "alignment": "center",
                 "size": "full"
@@ -82,7 +82,7 @@
           "width": "1/4",
           "blocks": [
             {
-              "content": "1000+  \nGROW visitors in 2026",
+              "content": "# 1000+  \nGROW visitors in 2026",
               "style": {
                 "alignment": "center",
                 "size": "full"
