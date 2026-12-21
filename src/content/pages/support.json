@@ -91,7 +91,7 @@
       "style": {
         "alignment": "left",
         "size": "full",
-        "className": "bg-black"
+        "className": "rounded bg-black border border-stroke"
       },
       "type": "rich-text"
     },
