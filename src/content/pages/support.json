@@ -118,6 +118,15 @@
         "size": "full"
       },
       "type": "spacer"
+    },
+    {
+      "size": "1px",
+      "direction": "horizontal",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "separator"
     }
   ]
 }
