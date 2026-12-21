@@ -14,7 +14,7 @@
       },
       "titleStyle": {
         "size": "large",
-        "color": "accent-pink",
+        "color": "primary",
         "alignment": "center"
       },
       "type": "hero"
