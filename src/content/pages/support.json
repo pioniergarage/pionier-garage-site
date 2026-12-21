@@ -20,7 +20,7 @@
       "type": "hero"
     },
     {
-      "content": "\n# From Ideas to Impact",
+      "content": "# What Drives Us",
       "style": {
         "alignment": "center",
         "size": "full"
@@ -28,7 +28,7 @@
       "type": "rich-text"
     },
     {
-      "content": "\nFounded in 2008 at the Karlsruhe Institute of Technology, PionierGarage e.V. is a student-led entrepreneurship initiative dedicated to empowering the next generation of founders.  \nThrough startup competitions, workshops, founder talks, international startup tours, and a community of ambitious individuals, we bridge the gap between academic education and real-world entrepreneurship.",
+      "content": "Since 2008, we have been building a community at KIT where students can explore entrepreneurship, experiment with their ideas, and learn from one another.  \nWe are students ourselves, driven by curiosity, ambition, and a shared passion for entrepreneurship. From organizing GROW and hands-on workshops to connecting students with experienced founders and exploring startup ecosystems around the world, we create the opportunities we would love to have as aspiring founders.  \nWith your support, we can continue to bring these opportunities to more students, grow our community, and help the next generation of founders take their first steps.",
       "style": {
         "alignment": "left",
         "size": "full"
@@ -99,9 +99,17 @@
       "type": "columns"
     },
     {
-      "content": "# Donate",
+      "content": "Support Our Mission",
       "style": {
         "alignment": "center",
+        "size": "full"
+      },
+      "type": "rich-text"
+    },
+    {
+      "content": "Everything we do is driven by students who volunteer their time and share a passion for entrepreneurship. Your contribution helps us keep creating opportunities for aspiring founders and making entrepreneurship accessible to more students.  \nEvery contribution makes a difference, and we are grateful for your support.",
+      "style": {
+        "alignment": "left",
         "size": "full"
       },
       "type": "rich-text"
