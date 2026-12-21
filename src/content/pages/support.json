@@ -124,7 +124,8 @@
       "direction": "horizontal",
       "style": {
         "alignment": "left",
-        "size": "full"
+        "size": "full",
+        "className": "bg-secondary"
       },
       "type": "separator"
     }
