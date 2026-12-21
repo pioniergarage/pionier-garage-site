@@ -36,6 +36,14 @@
       "type": "rich-text"
     },
     {
+      "size": "40px",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "spacer"
+    },
+    {
       "component": "EcosystemOverview",
       "props": {
         "showContact": false
