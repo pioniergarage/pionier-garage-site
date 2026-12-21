@@ -99,7 +99,7 @@
       "type": "columns"
     },
     {
-      "content": "Support Our Mission",
+      "content": "# Support Our Mission",
       "style": {
         "alignment": "center",
         "size": "full"
