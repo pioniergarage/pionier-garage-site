@@ -87,7 +87,7 @@
       "type": "spacer"
     },
     {
-      "content": "> Recipient: PionierGarage e.V.  \n> IBAN: DE46 6605 0101 0108 1409 55  \n> Payment reference: Spende ohne Zweckbindung PionierGarage e.V.",
+      "content": "Recipient: PionierGarage e.V.  \nIBAN: DE46 6605 0101 0108 1409 55  \nPayment reference: Spende ohne Zweckbindung PionierGarage e.V.",
       "style": {
         "alignment": "left",
         "size": "full",
