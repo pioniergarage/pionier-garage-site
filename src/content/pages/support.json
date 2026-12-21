@@ -115,12 +115,28 @@
       "type": "rich-text"
     },
     {
+      "size": "40px",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "spacer"
+    },
+    {
       "content": "> Recipient: PionierGarage e.V.  \n> IBAN: DE46 6605 0101 0108 1409 55  \n> Payment reference: Spende ohne Zweckbindung PionierGarage e.V.",
       "style": {
         "alignment": "left",
         "size": "full"
       },
       "type": "rich-text"
+    },
+    {
+      "size": "40px",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "spacer"
     },
     {
       "content": "If you would like to request a donation confirmation for tax purposes, please contact us at [info@pioniergarage.de](mailto:info@pioniergarage.de)",
