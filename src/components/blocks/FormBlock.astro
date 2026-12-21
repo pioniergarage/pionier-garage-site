@@ -21,102 +21,87 @@ const labels = {
   de: {
     title: "Kontaktformular",
     partner: "Partnerschaft anfragen",
-    notice: "Mit deiner Zustimmung erhält Tally deine IP-Adresse, speichert Kennungen und Entwürfe im Browser und wertet Aufrufe und Abbrüche aus. Sentry (USA) erhält technische Diagnosedaten.",
-    show: "Zustimmen und Formular laden",
-    close: "Einwilligung widerrufen und Formular schließen",
+    notice: "Tally lädt das Formular automatisch, verarbeitet deine IP-Adresse, speichert Kennungen und Entwürfe im Browser und wertet die Nutzung aus. Sentry (USA) erhält technische Diagnosedaten.",
     privacy: "Datenschutzhinweise",
     email: "Per E-Mail schreiben",
-    open: "Formular direkt bei Tally öffnen",
+    open: "Direkt bei Tally öffnen",
   },
   en: {
     title: "Contact form",
     partner: "Partnership enquiry",
-    notice: "With your consent, Tally receives your IP address, stores identifiers and drafts in your browser and measures visits and drop-offs. Sentry (US) receives technical diagnostics.",
-    show: "Agree and load form",
-    close: "Withdraw consent and close form",
+    notice: "Tally loads the form automatically, processes your IP address, stores identifiers and drafts in your browser and measures form use. Sentry (US) receives technical diagnostics.",
     privacy: "Privacy notice",
     email: "Email us",
-    open: "Open form directly on Tally",
+    open: "Open directly on Tally",
   },
   fr: {
     title: "Formulaire de contact",
     partner: "Demande de partenariat",
-    notice: "Avec votre accord, Tally reçoit votre adresse IP, enregistre des identifiants et des brouillons dans votre navigateur et mesure les visites et les abandons. Sentry (États-Unis) reçoit des données de diagnostic technique.",
-    show: "Accepter et charger le formulaire",
-    close: "Retirer mon consentement et fermer le formulaire",
+    notice: "Tally charge le formulaire automatiquement, traite votre adresse IP, enregistre des identifiants et des brouillons dans votre navigateur et mesure les interactions. Sentry (États-Unis) reçoit des données de diagnostic technique.",
     privacy: "Confidentialité",
     email: "Nous écrire par e-mail",
-    open: "Ouvrir le formulaire sur Tally",
+    open: "Ouvrir directement sur Tally",
   },
 }[locale];
 const title = formId === "XxOLrL" ? labels.partner : labels.title;
+// Keep the example form and any new CMS URLs link-only until reviewed.
+const inline = formId === "44GzvO" || formId === "XxOLrL";
 ---
 
 {formId && (
   <section class={twMerge(sectionVariants(style), style.className, "w-full px-4 pb-10")} aria-label={title}>
-    <div data-pg-form data-src={embed} data-title={title} class="mx-auto w-full max-w-3xl">
-      <div class="flex flex-col items-start gap-4 rounded border border-stroke p-5 sm:p-7">
-        <h2 class="text-xl font-bold">{title}</h2>
-        <p class="text-sm leading-relaxed">{labels.notice}{" "}
-          <a class="underline underline-offset-2" href={localized("privacy", locale)}>{labels.privacy}</a>
-        </p>
-        <div class="flex flex-wrap items-center gap-4">
-          <button type="button" class="button hidden" aria-expanded="false" data-close={labels.close}>
-            {labels.show}
-          </button>
-          <a href="mailto:info@pioniergarage.de" class="underline underline-offset-2">{labels.email}</a>
-        </div>
-        <a data-direct href={direct} rel="noreferrer" class="text-sm underline underline-offset-2">{labels.open}</a>
+    <div class="mx-auto w-full max-w-3xl">
+      {inline && (
+        <>
+          <p class="mb-5 text-sm leading-relaxed text-zinc-300">
+            {labels.notice}{" "}
+            <a class="underline underline-offset-2" href={localized("privacy", locale)}>{labels.privacy}</a>
+          </p>
+          <iframe
+            data-pg-form
+            title={title}
+            credentialless=""
+            referrerpolicy="no-referrer"
+            loading="eager"
+            width="100%"
+            height={formId === "44GzvO" ? 1024 : 520}
+            class="block border-0"
+            src={embed}
+          ></iframe>
+        </>
+      )}
+      <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <a href={direct} rel="noreferrer" class="underline underline-offset-2">{labels.open}</a>
+        <a href="mailto:info@pioniergarage.de" class="underline underline-offset-2">{labels.email}</a>
       </div>
     </div>
   </section>
 )}
 
 <script>
-  for (const root of document.querySelectorAll<HTMLElement>("[data-pg-form]")) {
-    const button = root.querySelector("button")!;
-    const direct = root.querySelector<HTMLAnchorElement>("[data-direct]")!;
-    const show = button.textContent;
-    let frame: HTMLIFrameElement | null = null;
-    button.classList.remove("hidden");
-    direct.hidden = true;
-
-    // Tally's built-in iframe-resizer child reports its own height. Keep the
-    // iframe scrollable if the protocol changes. No third-party script runs on PG.
-    function resize(event: MessageEvent) {
-      if (!frame || event.origin !== "https://tally.so" || event.source !== frame.contentWindow) return;
+  // Use the iframe-resizer child already included by Tally. The iframe stays
+  // scrollable without JS and no third-party widget script runs on the PG page.
+  for (const frame of document.querySelectorAll<HTMLIFrameElement>("iframe[data-pg-form]")) {
+    const origin = "https://tally.so";
+    function init() {
+      frame.contentWindow?.postMessage(
+        "[iFrameSizer]pgForm:8:false:false:32:true:true:null:bodyScroll:null:null:0:false:parent:scroll:true",
+        origin,
+      );
+    }
+    window.addEventListener("message", (event) => {
+      if (event.origin !== origin || event.source !== frame.contentWindow) return;
       if (typeof event.data !== "string") return;
-      if (event.data === "[iFrameResizerChild]Ready") {
-        frame.contentWindow?.postMessage(
-          "[iFrameSizer]pgForm:8:false:false:32:true:true:null:bodyScroll:null:null:0:false:parent:scroll:true",
-          "https://tally.so",
-        );
-        return;
-      }
       const height = Number(/^\[iFrameSizer\]pgForm:(\d+(?:\.\d+)?):/.exec(event.data)?.[1]);
       if (height > 0 && height <= 12000) frame.height = String(Math.ceil(height) + 8);
-    }
-
-    button.addEventListener("click", () => {
-      if (frame) {
-        window.removeEventListener("message", resize);
-        frame.remove();
-        frame = null;
-      } else {
-        frame = document.createElement("iframe");
-        frame.title = root.dataset.title!;
-        frame.width = "100%";
-        frame.height = "740";
-        frame.className = "mt-5 block border-0";
-        frame.referrerPolicy = "no-referrer";
-        frame.setAttribute("credentialless", "");
-        frame.src = root.dataset.src!;
-        window.addEventListener("message", resize);
-        root.append(frame);
-      }
-      button.setAttribute("aria-expanded", String(!!frame));
-      button.textContent = frame ? button.dataset.close! : show;
-      direct.hidden = !frame;
     });
+    // A cached iframe may have finished loading before this module runs.
+    let ready = false;
+    frame.addEventListener("load", () => {
+      ready = true;
+      init();
+    });
+    if (document.readyState === "complete") init();
+    else window.addEventListener("load", () => { if (!ready) init(); }, { once: true });
   }
 </script>
