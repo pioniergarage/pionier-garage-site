@@ -36,12 +36,14 @@
       "type": "rich-text"
     },
     {
-      "size": "20px",
+      "size": "1px",
+      "direction": "horizontal",
       "style": {
         "alignment": "left",
-        "size": "full"
+        "size": "full",
+        "className": "bg-secondary"
       },
-      "type": "spacer"
+      "type": "separator"
     },
     {
       "component": "EcosystemOverview",
@@ -55,12 +57,14 @@
       "type": "custom-block"
     },
     {
-      "size": "20px",
+      "size": "1px",
+      "direction": "horizontal",
       "style": {
         "alignment": "left",
-        "size": "full"
+        "size": "full",
+        "className": "bg-secondary"
       },
-      "type": "spacer"
+      "type": "separator"
     },
     {
       "content": "# Support Our Mission",
@@ -118,26 +122,6 @@
         "size": "full"
       },
       "type": "spacer"
-    },
-    {
-      "size": "1px",
-      "direction": "horizontal",
-      "style": {
-        "alignment": "left",
-        "size": "full",
-        "className": "bg-secondary"
-      },
-      "type": "separator"
-    },
-    {
-      "size": "1px",
-      "direction": "horizontal",
-      "style": {
-        "alignment": "left",
-        "size": "full",
-        "className": "bg-secondary"
-      },
-      "type": "separator"
     }
   ]
 }
