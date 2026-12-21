@@ -22,7 +22,7 @@
     {
       "content": "### What Drives Us",
       "style": {
-        "alignment": "center",
+        "alignment": "left",
         "size": "full"
       },
       "type": "rich-text"
