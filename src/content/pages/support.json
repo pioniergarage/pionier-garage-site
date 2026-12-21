@@ -36,7 +36,7 @@
       "type": "rich-text"
     },
     {
-      "size": "40px",
+      "size": "20px",
       "style": {
         "alignment": "left",
         "size": "full"
@@ -55,7 +55,7 @@
       "type": "custom-block"
     },
     {
-      "size": "40px",
+      "size": "20px",
       "style": {
         "alignment": "left",
         "size": "full"
