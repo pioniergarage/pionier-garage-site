@@ -93,8 +93,8 @@ const title = formId === "XxOLrL" ? labels.partner : labels.title;
         );
         return;
       }
-      const height = Number(/^\[iFrameSizer\]pgForm:(\d+):/.exec(event.data)?.[1]);
-      if (height > 0 && height <= 12000) frame.height = String(height + 8);
+      const height = Number(/^\[iFrameSizer\]pgForm:(\d+(?:\.\d+)?):/.exec(event.data)?.[1]);
+      if (height > 0 && height <= 12000) frame.height = String(Math.ceil(height) + 8);
     }
 
     button.addEventListener("click", () => {
