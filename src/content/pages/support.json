@@ -5,7 +5,7 @@
   "layout": "../layouts/PageLayout.astro",
   "blocks": [
     {
-      "title": "Invest in Future Founders",
+      "title": "Empower Future Founders",
       "image": "/src/assets/home_hero_desktop.png",
       "mobileImage": "/src/assets/home_hero_mobile.png",
       "style": {
