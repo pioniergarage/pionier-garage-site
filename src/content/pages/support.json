@@ -43,7 +43,7 @@
           "width": "1/4",
           "blocks": [
             {
-              "content": "60+  \nStartups",
+              "content": "# 60+  \nStartups",
               "style": {
                 "alignment": "center",
                 "size": "full"
