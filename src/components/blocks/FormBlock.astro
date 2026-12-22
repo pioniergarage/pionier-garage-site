@@ -1,4 +1,5 @@
 ---
+import TallyConsent from "./TallyConsent.astro";
 import { twMerge } from "tailwind-merge";
 import type { BlockProps } from "../types/types";
 import { sectionVariants } from "../../styles/style-mapping";
@@ -46,62 +47,131 @@ const labels = {
 const title = formId === "XxOLrL" ? labels.partner : labels.title;
 // Keep the example form and any new CMS URLs link-only until reviewed.
 const inline = formId === "44GzvO" || formId === "XxOLrL";
+const ask = formId === "44GzvO";
 ---
 
 {formId && (
   <section class={twMerge(sectionVariants(style), style.className, "w-full px-4 pb-10")} aria-label={title}>
-    <div class="mx-auto w-full max-w-3xl">
+    <div class="mx-auto w-full max-w-3xl" data-pg-form-block>
+      {ask && <TallyConsent locale={locale} formId={formId} title={title} privacy={labels.privacy} />}
+      {inline && !ask && (
+        <p class="mb-5 text-sm leading-relaxed text-zinc-300">
+          {labels.notice}{" "}
+          <a class="underline underline-offset-2" href={localized("privacy", locale)}>{labels.privacy}</a>
+        </p>
+      )}
       {inline && (
-        <>
-          <p class="mb-5 text-sm leading-relaxed text-zinc-300">
-            {labels.notice}{" "}
-            <a class="underline underline-offset-2" href={localized("privacy", locale)}>{labels.privacy}</a>
-          </p>
-          <iframe
-            data-pg-form
-            title={title}
-            credentialless=""
-            referrerpolicy="no-referrer"
-            loading="eager"
-            width="100%"
-            height={formId === "44GzvO" ? 1024 : 520}
-            class="block border-0"
-            src={embed}
-          ></iframe>
-        </>
+        <div data-pg-slot>
+          {ask ? (
+            <template>
+              <iframe
+                data-pg-form
+                data-src={embed}
+                title={title}
+                credentialless=""
+                referrerpolicy="no-referrer"
+                width="100%"
+                height="1024"
+                class="block border-0"
+              ></iframe>
+            </template>
+          ) : (
+            <iframe
+              data-pg-form
+              title={title}
+              credentialless=""
+              referrerpolicy="no-referrer"
+              width="100%"
+              height="520"
+              class="block border-0"
+              src={embed}
+            ></iframe>
+          )}
+        </div>
       )}
       <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        <a href={direct} rel="noreferrer" class="underline underline-offset-2">{labels.open}</a>
+        <a
+          hidden={ask}
+          href={ask ? undefined : direct}
+          data-pg-direct={ask ? direct : undefined}
+          rel="noreferrer"
+          class="underline underline-offset-2"
+        >{labels.open}</a>
         <a href="mailto:info@pioniergarage.de" class="underline underline-offset-2">{labels.email}</a>
+        {ask && <a class="underline underline-offset-2" href={localized("privacy", locale)}>{labels.privacy}</a>}
       </div>
     </div>
   </section>
 )}
 
 <script>
-  // Use the iframe-resizer child already included by Tally. The iframe stays
-  // scrollable without JS and no third-party widget script runs on the PG page.
-  for (const frame of document.querySelectorAll<HTMLIFrameElement>("iframe[data-pg-form]")) {
-    const origin = "https://tally.so";
-    function init() {
-      frame.contentWindow?.postMessage(
-        "[iFrameSizer]pgForm:8:false:false:32:true:true:null:bodyScroll:null:null:0:false:parent:scroll:true",
-        origin,
-      );
+  const origin = "https://tally.so";
+  function resize(frame: HTMLIFrameElement) {
+    frame.contentWindow?.postMessage(
+      "[iFrameSizer]pgForm:8:false:false:32:true:true:null:bodyScroll:null:null:0:false:parent:scroll:true",
+      origin,
+    );
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.origin !== origin || typeof event.data !== "string") return;
+    const height = Number(/^\[iFrameSizer\]pgForm:(\d+(?:\.\d+)?):/.exec(event.data)?.[1]);
+    if (!(height > 0 && height <= 12000)) return;
+    for (const frame of document.querySelectorAll<HTMLIFrameElement>("iframe[data-pg-form]")) {
+      if (event.source === frame.contentWindow) frame.height = String(Math.ceil(height) + 8);
     }
-    window.addEventListener("message", (event) => {
-      if (event.origin !== origin || event.source !== frame.contentWindow) return;
-      if (typeof event.data !== "string") return;
-      const height = Number(/^\[iFrameSizer\]pgForm:(\d+(?:\.\d+)?):/.exec(event.data)?.[1]);
-      if (height > 0 && height <= 12000) frame.height = String(Math.ceil(height) + 8);
+  });
+
+  for (const block of document.querySelectorAll<HTMLElement>("[data-pg-form-block]")) {
+    const active = block.querySelector<HTMLIFrameElement>("iframe[data-pg-form]");
+    if (active) {
+      active.addEventListener("load", () => resize(active));
+      if (document.readyState === "complete") resize(active);
+      else window.addEventListener("load", () => resize(active), { once: true });
+      continue;
+    }
+    const dialog = block.querySelector<HTMLDialogElement>("dialog[data-home]");
+    const template = block.querySelector("template");
+    const direct = block.querySelector<HTMLAnchorElement>("[data-pg-direct]");
+    const withdraw = block.querySelector<HTMLButtonElement>("[data-pg-withdraw]");
+    if (!dialog?.showModal || !template || !direct || !withdraw) continue;
+
+    // Consent is scoped to this page visit. No cookie, URL flag or shared preference.
+    const leave = () => window.location.replace(dialog.dataset.home!);
+    dialog.querySelector("[data-pg-no]")?.addEventListener("click", leave);
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      leave();
     });
-    // A cached iframe may have finished loading before this module runs.
-    let ready = false;
-    frame.addEventListener("load", () => {
-      ready = true;
-      init();
+    dialog.querySelector("[data-pg-yes]")?.addEventListener("click", () => {
+      if (!dialog.open) return;
+      const frame = template.content.querySelector("iframe")!.cloneNode(true) as HTMLIFrameElement;
+      frame.addEventListener("load", () => resize(frame));
+      frame.src = frame.dataset.src!;
+      template.after(frame);
+      direct.href = direct.dataset.pgDirect!;
+      direct.hidden = false;
+      withdraw.hidden = false;
+      dialog.close();
+      withdraw.focus({ preventScroll: true });
     });
-    if (document.readyState === "complete") init();
-    else window.addEventListener("load", () => { if (!ready) init(); }, { once: true });
+
+    const reset = () => {
+      block.querySelector("iframe[data-pg-form]")?.remove();
+      direct.hidden = true;
+      direct.removeAttribute("href");
+      withdraw.hidden = true;
+      dialog.querySelector("details")?.removeAttribute("open");
+    };
+    const askAgain = () => {
+      reset();
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollTop = 0;
+    };
+    withdraw.addEventListener("click", askAgain);
+    // Drop the embedded document before a browser history snapshot can retain it.
+    window.addEventListener("pagehide", reset);
+    window.addEventListener("pageshow", (event) => { if (event.persisted) askAgain(); });
+    askAgain();
   }
 </script>
