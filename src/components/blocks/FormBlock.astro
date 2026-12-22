@@ -22,7 +22,6 @@ const labels = {
   de: {
     title: "Kontaktformular",
     partner: "Partnerschaft anfragen",
-    notice: "Tally lädt das Formular automatisch, verarbeitet deine IP-Adresse, speichert Kennungen im Browser und wertet die Nutzung aus. Sentry (USA) erhält technische Diagnosedaten.",
     privacy: "Datenschutzhinweise",
     email: "Per E-Mail schreiben",
     open: "Direkt bei Tally öffnen",
@@ -30,7 +29,6 @@ const labels = {
   en: {
     title: "Contact form",
     partner: "Partnership enquiry",
-    notice: "Tally loads the form automatically, processes your IP address, stores identifiers in your browser and measures form use. Sentry (US) receives technical diagnostics.",
     privacy: "Privacy notice",
     email: "Email us",
     open: "Open directly on Tally",
@@ -38,7 +36,6 @@ const labels = {
   fr: {
     title: "Formulaire de contact",
     partner: "Demande de partenariat",
-    notice: "Tally charge le formulaire automatiquement, traite votre adresse IP, enregistre des identifiants dans votre navigateur et mesure les interactions. Sentry (États-Unis) reçoit des données de diagnostic technique.",
     privacy: "Confidentialité",
     email: "Nous écrire par e-mail",
     open: "Ouvrir directement sur Tally",
@@ -46,59 +43,39 @@ const labels = {
 }[locale];
 const title = formId === "XxOLrL" ? labels.partner : labels.title;
 // Keep the example form and any new CMS URLs link-only until reviewed.
-const inline = formId === "44GzvO" || formId === "XxOLrL";
-const ask = formId === "44GzvO";
+const requiresConsent = formId === "44GzvO" || formId === "XxOLrL";
 ---
 
 {formId && (
   <section class={twMerge(sectionVariants(style), style.className, "w-full px-4 pb-10")} aria-label={title}>
     <div class="mx-auto w-full max-w-3xl" data-pg-form-block>
-      {ask && <TallyConsent locale={locale} formId={formId} title={title} privacy={labels.privacy} />}
-      {inline && !ask && (
-        <p class="mb-5 text-sm leading-relaxed text-zinc-300">
-          {labels.notice}{" "}
-          <a class="underline underline-offset-2" href={localized("privacy", locale)}>{labels.privacy}</a>
-        </p>
-      )}
-      {inline && (
-        <div data-pg-slot>
-          {ask ? (
-            <template>
-              <iframe
-                data-pg-form
-                data-src={embed}
-                title={title}
-                credentialless=""
-                referrerpolicy="no-referrer"
-                width="100%"
-                height="1024"
-                class="block border-0"
-              ></iframe>
-            </template>
-          ) : (
+      {requiresConsent && (
+        <>
+          <TallyConsent locale={locale} formId={formId} title={title} privacy={labels.privacy} />
+          <template>
             <iframe
               data-pg-form
+              data-src={embed}
               title={title}
               credentialless=""
               referrerpolicy="no-referrer"
               width="100%"
-              height="520"
+              height={formId === "44GzvO" ? 1024 : 520}
               class="block border-0"
-              src={embed}
             ></iframe>
-          )}
-        </div>
+          </template>
+        </>
       )}
       <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
         <a
-          hidden={ask}
-          href={ask ? undefined : direct}
-          data-pg-direct={ask ? direct : undefined}
+          hidden={requiresConsent}
+          href={requiresConsent ? undefined : direct}
+          data-pg-direct={requiresConsent ? direct : undefined}
           rel="noreferrer"
           class="underline underline-offset-2"
         >{labels.open}</a>
         <a href="mailto:info@pioniergarage.de" class="underline underline-offset-2">{labels.email}</a>
-        {ask && <a class="underline underline-offset-2" href={localized("privacy", locale)}>{labels.privacy}</a>}
+        {requiresConsent && <a class="underline underline-offset-2" href={localized("privacy", locale)}>{labels.privacy}</a>}
       </div>
     </div>
   </section>
@@ -123,13 +100,6 @@ const ask = formId === "44GzvO";
   });
 
   for (const block of document.querySelectorAll<HTMLElement>("[data-pg-form-block]")) {
-    const active = block.querySelector<HTMLIFrameElement>("iframe[data-pg-form]");
-    if (active) {
-      active.addEventListener("load", () => resize(active));
-      if (document.readyState === "complete") resize(active);
-      else window.addEventListener("load", () => resize(active), { once: true });
-      continue;
-    }
     const dialog = block.querySelector<HTMLDialogElement>("dialog[data-home]");
     const template = block.querySelector("template");
     const direct = block.querySelector<HTMLAnchorElement>("[data-pg-direct]");

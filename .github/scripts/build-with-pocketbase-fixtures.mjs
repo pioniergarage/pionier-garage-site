@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:http';
@@ -29,6 +31,26 @@ const server = createServer((request, response) => {
     );
 });
 
+// Check the generated pages, including localized fallbacks. A data-src in a
+// template is inert, while a real iframe src would load before the dialog.
+async function checkFormConsent() {
+    for (const locale of ['de', 'en', 'fr']) {
+        for (const page of ['contact', 'partner']) {
+            const file = `dist/${locale}/${page}/index.html`;
+            const html = await readFile(file, 'utf8');
+            assert.doesNotMatch(
+                html,
+                /<(?:iframe|script|link)\b[^>]*\s(?:src|href)\s*=\s*["']?(?:https?:)?\/\/(?:[\w.-]+\.)?(?:tally\.so|sentry\.io)\b/i,
+                `${file} loads a form service before consent`
+            );
+            if (!html.includes('tally.so/embed/')) continue;
+            for (const marker of ['<dialog', 'data-pg-yes', 'data-pg-no', 'data-pg-withdraw']) {
+                assert.ok(html.includes(marker), `${file} missing ${marker}`);
+            }
+        }
+    }
+}
+
 async function build() {
     try {
         await once(server.listen(0, '127.0.0.1'), 'listening');
@@ -45,6 +67,7 @@ async function build() {
         );
         const [exitCode] = await once(child, 'exit');
         process.exitCode = exitCode ?? 1;
+        if (exitCode === 0) await checkFormConsent();
     } finally {
         server.close();
     }
