@@ -21,7 +21,7 @@ Blocks:
 
 - rich text: content: rich text, class
 
-- form: url to tally embed, class
+- form: kind (contact or partner), heading, intro, style. See [form setup](../docs/forms.md).
 
 - table: table, class
 

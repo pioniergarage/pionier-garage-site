@@ -31,22 +31,33 @@ const server = createServer((request, response) => {
     );
 });
 
-// Check the generated pages, including localized fallbacks. A data-src in a
-// template is inert, while a real iframe src would load before the dialog.
-async function checkFormConsent() {
+// Check the built HTML, including the actual language routes and the offline fallback.
+async function checkForms() {
     for (const locale of ['de', 'en', 'fr']) {
         for (const page of ['contact', 'partner']) {
             const file = `dist/${locale}/${page}/index.html`;
             const html = await readFile(file, 'utf8');
-            assert.doesNotMatch(
-                html,
-                /<(?:iframe|script|link)\b[^>]*\s(?:src|href)\s*=\s*["']?(?:https?:)?\/\/(?:[\w.-]+\.)?(?:tally\.so|sentry\.io)\b/i,
-                `${file} loads a form service before consent`
-            );
-            if (!html.includes('tally.so/embed/')) continue;
-            for (const marker of ['<dialog', 'data-pg-yes', 'data-pg-no', 'data-pg-withdraw']) {
-                assert.ok(html.includes(marker), `${file} missing ${marker}`);
+            assert.doesNotMatch(html, /tally\.so|sentry\.io|data-pg-yes|<(?:script|img|link|iframe|form)\b[^>]*\b(?:src|href|action)=[^>]*form\.taxi/i, file);
+            const forms = [...html.matchAll(/<form\b[^>]*data-pg-form="([^"]+)"[^>]*>[\s\S]*?<\/form>/g)];
+            assert.equal(forms.length, 1, file);
+            const [[form, kind]] = forms;
+            assert.equal(kind, page, file);
+            assert.match(form, /method="post"/, file);
+            assert.doesNotMatch(form, /data-code="[^"]+"/, file);
+            assert.match(form, /<fieldset\b[^>]*disabled/, file);
+            assert.match(form, /data-preview/, file);
+            assert.match(form, /data-fallback/, file);
+            assert.ok(form.includes(`href="/${locale}/privacy"`), file);
+            assert.ok(form.includes(`name="_lang" value="${locale}"`), file);
+            assert.ok(html.includes('mailto:info@pioniergarage.de'), file);
+            const contact = page === 'contact';
+            for (const name of ['firstName', 'lastName', 'email', 'ownData', ...(contact ? ['message', 'topic'] : ['company'])]) {
+                assert.match(form, new RegExp(`name="${name}"[^>]*\\brequired\\b`), file);
             }
+            assert.ok(form.includes('name="_gotcha"'), file);
+            assert.equal(form.includes('name="phone"'), contact, file);
+            assert.equal(form.includes('name="company"'), !contact, file);
+            assert.equal(form.includes('name="message"'), contact, file);
         }
     }
 }
@@ -60,6 +71,8 @@ async function build() {
             {
                 env: {
                     ...process.env,
+                    PUBLIC_FORM_TAXI_CONTACT: '',
+                    PUBLIC_FORM_TAXI_PARTNER: '',
                     PUBLIC_POCKETBASE_URL: `http://127.0.0.1:${server.address().port}`,
                 },
                 stdio: 'inherit',
@@ -67,7 +80,7 @@ async function build() {
         );
         const [exitCode] = await once(child, 'exit');
         process.exitCode = exitCode ?? 1;
-        if (exitCode === 0) await checkFormConsent();
+        if (exitCode === 0) await checkForms();
     } finally {
         server.close();
     }
