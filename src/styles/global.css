@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Two-column layouts on low screens, e.g. small laptops. */
+@custom-variant short (@media (min-width: 64rem) and (max-height: 50rem));
+
 @theme {
   /* Colors */
   --color-bg: #18181B;

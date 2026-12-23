@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { twMerge } from "tailwind-merge";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, FlaskConical, Mail } from "@lucide/astro";
 import Rocket from "../../assets/rocket_white.svg";
 import contactPhoto from "../../assets/contact_hero_mobile.png";
@@ -20,39 +21,82 @@ const isContact = kind === "contact";
 const titleLines = heading.trim().match(/^(.+?)(?: +|(?<=-))(.+)$/u)?.slice(1) ?? [heading];
 const rocketLine = isContact ? titleLines.length - 1 : 0;
 const code = formCode(kind, import.meta.env.PUBLIC_FORM_TAXI_CONTACT, import.meta.env.PUBLIC_FORM_TAXI_PARTNER);
+
+// Sized per language so the longest headline word fits its column.
+const headlineSize = {
+  contact: {
+    de: "text-[min(12cqi,4rem)] lg:text-[15.6cqi]",
+    en: "text-[min(12cqi,4rem)] lg:text-[15.6cqi]",
+    fr: "text-[min(11cqi,3.6rem)] lg:text-[13.7cqi]",
+  },
+  partner: {
+    de: "text-[min(11cqi,3.6rem)] lg:text-[14.6cqi]",
+    en: "text-[min(11cqi,3.6rem)] lg:text-[12.2cqi]",
+    fr: "text-[min(10cqi,3.6rem)] lg:text-[10.9cqi]",
+  },
+}[kind][locale];
+
+// Shared by the repeated form elements below.
+const labelClasses = "grid min-w-0 gap-2 text-[15px] font-semibold short:gap-1.5";
+const pairedClasses = twMerge(labelClasses, "col-span-full sm:col-span-1");
+const wideClasses = twMerge(labelClasses, "col-span-full");
+const controlClasses =
+  "w-full min-w-0 rounded-lg border border-zinc-500 bg-zinc-800 px-4 py-3 text-base/snug font-normal transition-colors placeholder:text-zinc-400 hover:border-zinc-400 focus:border-white short:py-2.5";
+const optionalClasses = "text-[.9em] font-normal text-zinc-400";
+const checkLabelClasses = "group grid cursor-pointer grid-cols-[auto_1fr] gap-x-3 text-zinc-300";
+const checkboxClasses =
+  "peer col-start-1 row-start-1 size-5 cursor-pointer appearance-none rounded border border-zinc-500 bg-zinc-800 group-hover:border-white checked:border-white checked:bg-white forced-colors:appearance-auto";
+const checkIconClasses =
+  "pointer-events-none col-start-1 row-start-1 m-0.75 hidden text-bg peer-checked:block forced-colors:peer-checked:hidden";
 ---
 
-<section class:list={["pg-enquiry", style.className]} aria-label={copy[kind]}>
-  <div class:list={["intro", { partner: !isContact }]}>
-    <div class="scene" aria-hidden="true">
-      <Image src={isContact ? contactPhoto : partnerPhoto} alt="" loading="eager" />
+<section
+  class={twMerge(
+    "mx-auto grid w-[calc(100%-2.5rem)] max-w-152 grid-cols-1 gap-8 pt-5 pb-8",
+    "lg:w-[90%] lg:max-w-300 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1fr)] lg:gap-[clamp(2.5rem,6vw,6rem)] lg:pt-[clamp(1.75rem,4vw,4rem)] lg:pb-12 short:pt-5",
+    "**:focus-visible:outline-2 **:focus-visible:outline-offset-3 **:focus-visible:outline-white",
+    style.className,
+  )}
+  aria-label={copy[kind]}
+>
+  <div class="@container relative isolate lg:min-h-136">
+    {/* The event photograph fades into the page below the headline. */}
+    <div
+      class:list={[
+        "absolute -top-8 -right-5 -z-1 h-[105%] w-[68%] opacity-40",
+        "lg:top-auto lg:-right-[12%] lg:-bottom-12 lg:-left-[18%] lg:h-[53%] lg:w-auto lg:opacity-100 short:h-[49%]",
+        "[mask-image:radial-gradient(ellipse_52%_54%_at_50%_50%,#000_37%,transparent_98%)]",
+      ]}
+      aria-hidden="true"
+    >
+      <Image src={isContact ? contactPhoto : partnerPhoto} alt="" loading="eager" class="size-full object-cover" />
     </div>
-    <div class="intro-copy">
-      <p class="kicker">{copy[kind]}</p>
-      <h1 aria-label={heading}>
+    <div class="relative lg:pt-1.5">
+      <h1
+        class:list={[
+          "mt-3.5 mb-5 -ml-[.035em] leading-[1.03] tracking-[-.022em] wrap-anywhere lg:mt-5 lg:mb-6.5",
+          headlineSize,
+        ]}
+        aria-label={heading}
+      >
         {titleLines.map((line, index) => (
-          <span class="headline-row">
-            <span class:list={{ "outline-word": index === 1 }}>{line}</span>
-            {index === rocketLine && (
-              <span class="flight" aria-hidden="true">
-                <svg viewBox="0 0 126 60" fill="none" preserveAspectRatio="none">
-                  <path d="M2 32C28 54 74 68 78 39C82 8 28 24 55 42C80 59 103 34 124 3"
-                    stroke="currentColor" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round" />
-                </svg>
-                <Rocket class="rocket" />
-              </span>
-            )}
+          <span class="flex items-center gap-[.34em]">
+            <span>{line}</span>
           </span>
         ))}
       </h1>
-      <p class="lead">{intro}</p>
-      <a class="direct" href="mailto:info@pioniergarage.de">
-        <Mail size={18} aria-hidden="true" />info@pioniergarage.de<ArrowUpRight size={16} aria-hidden="true" />
+      <p class="max-w-[46ch] text-base/relaxed text-pretty text-zinc-300 lg:max-w-[39ch] lg:text-[clamp(1rem,3.6cqi,1.2rem)]">{intro}</p>
+      <a
+        class="mt-4 inline-flex items-center gap-2.5 font-body text-[15px] font-semibold underline-offset-4 hover:underline lg:mt-6.5 lg:text-base"
+        href="mailto:info@pioniergarage.de"
+      >
+        <Mail class="text-[#ff5252]" size={18} aria-hidden="true" />info@pioniergarage.de<ArrowUpRight class="-ml-1" size={16} aria-hidden="true" />
       </a>
     </div>
   </div>
 
   <form
+    class="min-w-0 self-center scheme-dark"
     method="post"
     aria-label={copy[kind]}
     data-pg-form={kind}
@@ -63,54 +107,66 @@ const code = formCode(kind, import.meta.env.PUBLIC_FORM_TAXI_CONTACT, import.met
     data-success={copy.success}
     data-tested={copy.tested}
   >
-    <p data-fallback>{copy.fallback}</p>
-    <fieldset disabled>
+    <p class="mb-4" data-fallback>{copy.fallback}</p>
+    <fieldset class="min-w-0" disabled>
       <input type="hidden" name="_lang" value={locale} />
       <input type="hidden" name="_subject" value={isContact ? "[PG] Kontakt" : "[PG] Partnerschaft"} />
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden />
-      <div class="fields">
-        <label>{copy.first}<input name="firstName" required autocomplete="given-name" maxlength="100" /></label>
-        <label>{copy.last}<input name="lastName" required autocomplete="family-name" maxlength="100" /></label>
-        <label>{copy.email}<input name="email" required type="email" autocomplete="email" placeholder={copy.emailExample} maxlength="254" /></label>
+      <div class="grid grid-cols-2 gap-4 sm:gap-x-5 sm:gap-y-4.5 short:gap-y-3">
+        <label class={labelClasses}>{copy.first}<input class={controlClasses} name="firstName" required autocomplete="given-name" placeholder={copy.firstExample} maxlength="100" /></label>
+        <label class={labelClasses}>{copy.last}<input class={controlClasses} name="lastName" required autocomplete="family-name" placeholder={copy.lastExample} maxlength="100" /></label>
+        <label class={pairedClasses}>{copy.email}<input class={controlClasses} name="email" required type="email" autocomplete="email" placeholder={copy.emailExample} maxlength="254" /></label>
         {isContact ? (
-          <label><span>{copy.phone} <small>({copy.optional})</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="40" /></label>
+          <label class={pairedClasses}><span>{copy.phone} <small class={optionalClasses}>({copy.optional})</small></span><input class={controlClasses} name="phone" type="tel" autocomplete="tel" maxlength="40" /></label>
         ) : (
-          <label>{copy.company}<input name="company" required autocomplete="organization" maxlength="160" /></label>
+          <label class={pairedClasses}>{copy.company}<input class={controlClasses} name="company" required autocomplete="organization" maxlength="160" /></label>
         )}
         {isContact && (
           <>
-            <label class="wide">{copy.topic}
-              <span class="choice">
-                <select name="topic" required>
-                  <option value="" selected disabled>{copy.choose}</option>
-                  {copy.topics.map(topic => <option value={topic}>{topic}</option>)}
+            <label class={wideClasses}>{copy.topic}
+              <span class="relative block min-w-0">
+                <select
+                  class={twMerge(controlClasses, "cursor-pointer appearance-none pr-10 text-ellipsis invalid:text-zinc-400")}
+                  name="topic"
+                  required
+                >
+                  <option class="text-white" value="" selected disabled>{copy.choose}</option>
+                  {copy.topics.map(topic => <option class="text-white" value={topic}>{topic}</option>)}
                 </select>
-                <ChevronDown size={18} aria-hidden="true" />
+                <ChevronDown class="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2" size={18} aria-hidden="true" />
               </span>
             </label>
-            <label class="wide">{copy.message}<textarea name="message" placeholder={copy.prompt} rows="3" required maxlength="5000"></textarea></label>
+            <label class={wideClasses}>{copy.message}<textarea class={twMerge(controlClasses, "min-h-28 resize-y short:min-h-22")} name="message" placeholder={copy.prompt} rows="3" required maxlength="5000"></textarea></label>
           </>
         )}
       </div>
-      <div class="preferences">
-        <label class="check">
-          <input type="checkbox" name={isContact ? "newsletter" : "startupKarlsruheUpdates"} value="yes" />
-          <Check size={14} strokeWidth={3} aria-hidden="true" />
-          <span>{isContact ? copy.news : copy.partnerNews} <small>({copy.optional})</small></span>
+      <div class="mt-5.5 mb-6 grid gap-3.5 text-[15px]/snug short:mt-4 short:mb-5 short:gap-2.5">
+        <label class={checkLabelClasses}>
+          <input class={checkboxClasses} type="checkbox" name={isContact ? "newsletter" : "startupKarlsruheUpdates"} value="yes" />
+          <Check class={checkIconClasses} size={14} strokeWidth={3} aria-hidden="true" />
+          <span>{isContact ? copy.news : copy.partnerNews} <small class={optionalClasses}>({copy.optional})</small></span>
         </label>
-        <div class="declaration">
-          <label class="check">
-            <input type="checkbox" name="ownData" value="yes" required />
-            <Check size={14} strokeWidth={3} aria-hidden="true" />
+        <div>
+          <label class={checkLabelClasses}>
+            <input class={checkboxClasses} type="checkbox" name="ownData" value="yes" required />
+            <Check class={checkIconClasses} size={14} strokeWidth={3} aria-hidden="true" />
             <span>{copy.ownData}</span>
           </label>
-          <a href={localized("privacy", locale)} target="_blank" rel="noopener noreferrer">{copy.privacy}<ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a
+            class="mt-1.5 ml-8 inline-flex items-center gap-1 font-body text-zinc-300 underline underline-offset-3"
+            href={localized("privacy", locale)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >{copy.privacy}<ArrowUpRight size={14} aria-hidden="true" /></a>
         </div>
       </div>
-      <button type="submit">{isContact ? copy.send : copy.enquire}<ArrowRight size={20} aria-hidden="true" /></button>
+      <button
+        class="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg bg-[#d62225] px-4 py-4 font-bold transition-colors hover:bg-[#bd191d] disabled:cursor-wait disabled:opacity-60"
+        type="submit"
+      >{isContact ? copy.send : copy.enquire}<ArrowRight size={20} aria-hidden="true" /></button>
     </fieldset>
-    <p data-preview hidden><FlaskConical size={15} aria-hidden="true" />{copy.preview}</p>
-    <p role="status" aria-live="polite"></p>
+    <p class="mt-4 flex items-center justify-center gap-1.5 text-[13px] text-zinc-400 short:mt-2.5" data-preview hidden><FlaskConical size={15} aria-hidden="true" />{copy.preview}</p>
+    <p class="text-center text-green-300 not-empty:mt-3 data-error:text-red-300" role="status" aria-live="polite"></p>
   </form>
 </section>
 
@@ -150,10 +206,10 @@ const code = formCode(kind, import.meta.env.PUBLIC_FORM_TAXI_CONTACT, import.met
         const result = await submitForm(location.hostname, code, data);
         if (result === "sent") form.reset();
         status.textContent = result === "sent" ? success! : tested!;
-        status.classList.remove("error");
+        status.toggleAttribute("data-error", false);
       } catch {
         status.textContent = error!;
-        status.classList.add("error");
+        status.toggleAttribute("data-error", true);
       } finally {
         fields.disabled = false;
       }
@@ -164,180 +220,3 @@ const code = formCode(kind, import.meta.env.PUBLIC_FORM_TAXI_CONTACT, import.met
     fields.disabled = false;
   }
 </script>
-
-<style>
-  .pg-enquiry {
-    display: grid;
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 6vw, 6rem);
-    width: min(90%, 75rem);
-    margin-inline: auto;
-    padding-block: clamp(1.75rem, 4vw, 4rem) 3rem;
-  }
-
-  /* Let the event photograph fade into the page below the headline. */
-  .intro {
-    position: relative;
-    isolation: isolate;
-    container-type: inline-size;
-    min-height: 34rem;
-  }
-  .scene {
-    position: absolute;
-    z-index: -1;
-    inset: auto -12% -3rem -18%;
-    height: 53%;
-    background: linear-gradient(115deg, #ff614f, #f44565 48%, #995dc9);
-    mask-image: radial-gradient(ellipse 52% 54% at 50% 50%, #000 37%, transparent 98%);
-  }
-  .scene img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(.68) brightness(1.28) contrast(.96);
-    mix-blend-mode: multiply;
-  }
-  .intro-copy { position: relative; padding-top: .35rem; }
-  .kicker {
-    display: flex;
-    align-items: center;
-    gap: .8rem;
-    color: #e7e7ea;
-    font-size: .79rem;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-  }
-  .kicker::before { content: ""; width: 2rem; height: 3px; background: var(--color-accent-red); }
-  h1 {
-    margin: 1.3rem 0 1.6rem -.035em;
-    font-size: 15.6cqi;
-    line-height: 1.03;
-    letter-spacing: -.022em;
-    overflow-wrap: anywhere;
-  }
-  .headline-row { display: flex; align-items: center; gap: .34em; }
-  .outline-word { letter-spacing: 0; }
-  .partner h1 { font-size: 14.6cqi; }
-  .partner h1:lang(en) { font-size: 12.2cqi; }
-  h1:lang(fr) { font-size: 13.7cqi; }
-  .partner h1:lang(fr) { font-size: 10.9cqi; }
-  @supports (-webkit-text-stroke: 1px white) {
-    .outline-word { color: transparent; -webkit-text-stroke: clamp(1px, .34cqi, 2px) white; }
-  }
-  .flight {
-    position: relative;
-    flex: 1;
-    max-width: 2.8em;
-    min-width: 0;
-    height: .87em;
-    color: #ff4141;
-    pointer-events: none;
-  }
-  .flight > :first-child { position: absolute; bottom: 0; width: calc(100% - min(29%, .55em)); height: 57%; }
-  .flight :global(.rocket) { position: absolute; right: 0; bottom: 49%; width: min(32%, .61em); height: auto; }
-  .lead { max-width: 39ch; color: #dedee2; font-size: clamp(1rem, 3.6cqi, 1.2rem); line-height: 1.55; text-wrap: pretty; }
-  .direct, .declaration a, button, [data-preview]:not([hidden]) {
-    display: inline-flex;
-    align-items: center;
-    gap: .65rem;
-    font-family: var(--font-body);
-  }
-  .direct { margin-top: 1.6rem; font-weight: 600; }
-  .direct :global(svg:first-child) { color: #ff5252; }
-  .direct :global(svg:last-child) { margin-left: -.25rem; }
-  a:hover { text-decoration: underline; text-underline-offset: .25rem; }
-
-  form { align-self: center; color-scheme: dark; }
-  form, fieldset, label { min-width: 0; }
-  .fields {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.1rem 1.2rem;
-  }
-  .wide { grid-column: 1 / -1; }
-  .fields label { display: grid; gap: .48rem; font-size: .93rem; font-weight: 600; }
-  small { font-size: .9em; font-weight: 400; color: #b6b6bf; }
-  .fields :is(input, select, textarea) {
-    width: 100%;
-    min-width: 0;
-    border: 1px solid #67676f;
-    border-radius: .48rem;
-    background: #222225;
-    padding: .8rem .95rem;
-    font: normal 1rem/1.35 var(--font-body);
-    transition: border-color .15s, background-color .15s;
-  }
-  .fields :is(input, select, textarea):hover { border-color: #9c9ca3; }
-  .fields :is(input, select, textarea):focus { border-color: white; background: #28282c; }
-  textarea { resize: vertical; min-height: 7rem; }
-  .choice { position: relative; display: block; min-width: 0; }
-  .choice :global(svg) { position: absolute; right: .95rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
-  .fields select { appearance: none; padding-right: 2.5rem; cursor: pointer; text-overflow: ellipsis; }
-  ::placeholder, select:invalid { color: #aaaab3; }
-  option { color: white; }
-  .preferences { display: grid; gap: .85rem; margin-block: 1.35rem 1.55rem; font: 400 .92rem/1.4 var(--font-body); }
-  .check { display: grid; grid-template-columns: 1.2rem 1fr; column-gap: .7rem; cursor: pointer; color: #dddde2; }
-  .check input, .check :global(svg) { grid-area: 1 / 1; align-self: start; }
-  .check input {
-    appearance: none;
-    width: 1.2rem;
-    height: 1.2rem;
-    border: 1px solid #82828c;
-    background: #222225;
-    border-radius: .28rem;
-    cursor: pointer;
-  }
-  .check:hover input { border-color: white; }
-  .check :global(svg) { display: none; margin: .15rem; pointer-events: none; color: var(--color-bg); }
-  .check input:checked { background: white; border-color: white; }
-  .check input:checked + :global(svg) { display: block; }
-  .declaration a { margin: .35rem 0 0 1.9rem; gap: .2rem; text-decoration: underline; text-underline-offset: .19rem; color: #cccbd1; }
-  button {
-    justify-content: center;
-    width: 100%;
-    padding: .96rem 1rem;
-    border-radius: .48rem;
-    background: #d62225;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color .2s;
-  }
-  button:hover { background: #bd191d; }
-  button:disabled { opacity: .6; cursor: wait; }
-  :focus-visible { outline: 2px solid white; outline-offset: 3px; }
-  [data-preview]:not([hidden]) { display: flex; justify-content: center; gap: .4rem; margin-top: .95rem; color: #b8b8c0; font-size: .82rem; }
-  [data-fallback] { margin-bottom: 1rem; }
-  [role="status"]:not(:empty) { margin-top: .8rem; color: #adeda4; text-align: center; }
-  [role="status"].error { color: #ffada8; }
-  @media (forced-colors: active) {
-    .check input { appearance: auto; }
-    .check input:checked + :global(svg) { display: none; }
-    .outline-word { color: CanvasText; -webkit-text-stroke: 0; }
-  }
-  @media (min-width: 56.01rem) and (max-height: 50rem) {
-    .pg-enquiry { padding-top: 1.25rem; }
-    .fields { row-gap: .8rem; }
-    .fields label { gap: .35rem; }
-    .fields :is(input, select, textarea) { padding-block: .66rem; }
-    textarea { min-height: 5.6rem; }
-    .preferences { gap: .65rem; margin-block: 1rem 1.2rem; }
-    [data-preview]:not([hidden]) { margin-top: .65rem; }
-    .scene { height: 49%; }
-  }
-  @media (max-width: 56rem) {
-    .pg-enquiry { grid-template-columns: minmax(0, 1fr); gap: 2rem; width: min(calc(100% - 2.5rem), 38rem); padding-block: 1.25rem 2rem; }
-    .intro { min-height: 0; }
-    .intro-copy { padding-top: 0; }
-    .scene { inset: -2rem -1.25rem auto auto; width: 68%; height: 105%; opacity: .4; }
-    h1 { margin-block: .9rem 1.2rem; font-size: min(12cqi, 4rem); }
-    .partner h1, .partner h1:lang(en), h1:lang(fr) { font-size: min(11cqi, 3.6rem); }
-    .partner h1:lang(fr) { font-size: min(10cqi, 3.6rem); }
-    .lead { max-width: 46ch; font-size: 1rem; }
-    .direct { margin-top: 1rem; font-size: .95rem; }
-  }
-  @media (max-width: 32rem) {
-    .fields > label:nth-child(n + 3) { grid-column: 1 / -1; }
-    .fields, .preferences { gap: .95rem; }
-  }
-</style>
