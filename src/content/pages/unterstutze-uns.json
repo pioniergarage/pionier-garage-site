@@ -5,7 +5,7 @@
   "layout": "../layouts/PageLayout.astro",
   "blocks": [
     {
-      "title": "Investiere in die Gründer von morgen",
+      "title": "Die Gründer von morgen fördern",
       "image": "/src/assets/home_hero_desktop.png",
       "mobileImage": "/src/assets/home_hero_mobile.png",
       "style": {
@@ -13,22 +13,14 @@
         "size": "full"
       },
       "titleStyle": {
-        "size": "large",
-        "color": "accent-pink",
+        "size": "medium",
+        "color": "primary",
         "alignment": "center"
       },
       "type": "hero"
     },
     {
-      "content": "# Von der Idee zur Wirklichkeit",
-      "style": {
-        "alignment": "center",
-        "size": "full"
-      },
-      "type": "rich-text"
-    },
-    {
-      "content": "PionierGarage e.V. wurde 2008 am Karlsruher Institut für Technologie (KIT) gegründet und ist eine studentische Gründungsinitiative, die sich der Förderung der nächsten Generation von Gründerinnen und Gründern widmet.  \nDurch Startup-Wettbewerbe, Workshops, Gründervorträge, internationale Startup-Touren und eine Gemeinschaft ambitionierter Menschen schlagen wir die Brücke zwischen akademischer Ausbildung und gelebtem Unternehmertum.",
+      "content": "### Was uns antreibt",
       "style": {
         "alignment": "left",
         "size": "full"
@@ -36,83 +28,64 @@
       "type": "rich-text"
     },
     {
-      "gap": "medium",
-      "verticalAlign": "top",
-      "columns": [
-        {
-          "width": "1/4",
-          "blocks": [
-            {
-              "content": "60+  \nStartups",
-              "style": {
-                "alignment": "center",
-                "size": "full"
-              },
-              "type": "rich-text"
-            }
-          ]
-        },
-        {
-          "width": "1/4",
-          "blocks": [
-            {
-              "content": "18  \nJahre Engagement",
-              "style": {
-                "alignment": "center",
-                "size": "full"
-              },
-              "type": "rich-text"
-            }
-          ]
-        },
-        {
-          "width": "1/4",
-          "blocks": [
-            {
-              "content": "50+  \nAktive Mitglieder",
-              "style": {
-                "alignment": "center",
-                "size": "full"
-              },
-              "type": "rich-text"
-            }
-          ]
-        },
-        {
-          "width": "1/4",
-          "blocks": [
-            {
-              "content": "1.000+  \nGROW-Besucher im Jahr 2026",
-              "style": {
-                "alignment": "center",
-                "size": "full"
-              },
-              "type": "rich-text"
-            }
-          ]
-        }
-      ],
+      "content": "Seit 2008 bauen wir am KIT eine Gemeinschaft auf, in der Studierende Unternehmertum entdecken, ihre Ideen ausprobieren und voneinander lernen können.  \nWir sind selbst Studierende, angetrieben von Neugier, Ehrgeiz und einer gemeinsamen Leidenschaft für Unternehmertum. Ob durch die Organisation von GROW und praxisnahen Workshops, den Austausch mit erfahrenen Gründern oder die Entdeckung internationaler Startup-Ökosysteme – wir schaffen die Möglichkeiten, die wir uns selbst als angehende Gründer wünschen.  \nMit deiner Unterstützung können wir diese Möglichkeiten noch mehr Studierenden bieten, unsere Gemeinschaft weiterentwickeln und die nächste Generation von Gründern bei ihren ersten Schritten begleiten.",
       "style": {
-        "alignment": "center",
+        "alignment": "left",
         "size": "full"
       },
-      "type": "columns"
+      "type": "rich-text"
+    },
+    {
+      "component": "EcosystemOverview",
+      "props": {
+        "showContact": false
+      },
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "custom-block"
     },
     {
       "content": "# Jetzt spenden",
       "style": {
-        "alignment": "center",
+        "alignment": "left",
         "size": "full"
       },
       "type": "rich-text"
     },
     {
-      "content": "> Empfänger: PionierGarage e.V.  \n> IBAN: DE46 6605 0101 0108 1409 55  \n> Verwendungszweck: Spende ohne Zweckbindung PionierGarage e.V.",
+      "content": "Hinter allem, was wir tun, stehen Studierende, die sich ehrenamtlich engagieren und eine gemeinsame Leidenschaft für Unternehmertum teilen. Dein Beitrag hilft uns, weiterhin Möglichkeiten für angehende Gründer zu schaffen und Unternehmertum für mehr Studierende zugänglich zu machen.  \nJeder Beitrag macht einen Unterschied, und wir sind dankbar für deine Unterstützung.",
       "style": {
-        "alignment": "center",
+        "alignment": "left",
         "size": "full"
       },
       "type": "rich-text"
+    },
+    {
+      "size": "40px",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "spacer"
+    },
+    {
+      "content": "Empfänger: PionierGarage e.V.  \nIBAN: DE46 6605 0101 0108 1409 55  \nVerwendungszweck: Spende ohne Zweckbindung PionierGarage e.V.",
+      "style": {
+        "alignment": "left",
+        "size": "full",
+        "className": "rounded bg-black border border-stroke"
+      },
+      "type": "rich-text"
+    },
+    {
+      "size": "40px",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "spacer"
     },
     {
       "content": "Wenn du eine Spendenbescheinigung für steuerliche Zwecke benötigst, kontaktiere uns gerne unter [info@pioniergarage.de](mailto:info@pioniergarage.de).",
@@ -121,6 +94,14 @@
         "size": "full"
       },
       "type": "rich-text"
+    },
+    {
+      "size": "80px",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "spacer"
     }
   ]
 }

@@ -13,22 +13,14 @@
         "size": "full"
       },
       "titleStyle": {
-        "size": "large",
-        "color": "accent-pink",
+        "size": "medium",
+        "color": "primary",
         "alignment": "center"
       },
       "type": "hero"
     },
     {
-      "content": "# De l’idée à l’impact",
-      "style": {
-        "alignment": "center",
-        "size": "full"
-      },
-      "type": "rich-text"
-    },
-    {
-      "content": "Fondée en 2008 à l’Institut de technologie de Karlsruhe (KIT), PionierGarage e.V. est une initiative entrepreneuriale étudiante qui s’engage à accompagner et à soutenir la prochaine génération d’entrepreneurs.  \nÀ travers des concours de startups, des ateliers, des conférences d’entrepreneurs, des voyages internationaux à la découverte d’écosystèmes entrepreneuriaux et une communauté de personnes ambitieuses, nous créons un lien entre la formation universitaire et la pratique de l’entrepreneuriat.",
+      "content": "### Ce qui nous anime",
       "style": {
         "alignment": "left",
         "size": "full"
@@ -36,91 +28,80 @@
       "type": "rich-text"
     },
     {
-      "gap": "medium",
-      "verticalAlign": "top",
-      "columns": [
-        {
-          "width": "1/4",
-          "blocks": [
-            {
-              "content": "60+  \nStartups",
-              "style": {
-                "alignment": "center",
-                "size": "full"
-              },
-              "type": "rich-text"
-            }
-          ]
-        },
-        {
-          "width": "1/4",
-          "blocks": [
-            {
-              "content": "18  \nAnnées d’engagement",
-              "style": {
-                "alignment": "center",
-                "size": "full"
-              },
-              "type": "rich-text"
-            }
-          ]
-        },
-        {
-          "width": "1/4",
-          "blocks": [
-            {
-              "content": "50+  \nMembres actifs",
-              "style": {
-                "alignment": "center",
-                "size": "full"
-              },
-              "type": "rich-text"
-            }
-          ]
-        },
-        {
-          "width": "1/4",
-          "blocks": [
-            {
-              "content": "1 000+  \nVisiteurs de GROW en 2026",
-              "style": {
-                "alignment": "center",
-                "size": "full"
-              },
-              "type": "rich-text"
-            }
-          ]
-        }
-      ],
-      "style": {
-        "alignment": "center",
-        "size": "full"
-      },
-      "type": "columns"
-    },
-    {
-      "content": "# Faire un don",
-      "style": {
-        "alignment": "center",
-        "size": "full"
-      },
-      "type": "rich-text"
-    },
-    {
-      "content": "> Bénéficiaire : PionierGarage e.V.  \n> IBAN : DE46 6605 0101 0108 1409 55  \n> Motif du virement : Spende ohne Zweckbindung PionierGarage e.V.",
-      "style": {
-        "alignment": "center",
-        "size": "full"
-      },
-      "type": "rich-text"
-    },
-    {
-      "content": "Wenn du eine Spendenbescheinigung für steuerliche Zwecke benötigst, kontaktiere uns gerne unter [info@pioniergarage.de](mailto:info@pioniergarage.de).",
+      "content": "Depuis 2008, nous développons au KIT une communauté où les étudiants peuvent découvrir l'entrepreneuriat, expérimenter leurs idées et apprendre les uns des autres.  \nNous sommes nous-mêmes étudiants, animés par la curiosité, l'ambition et une passion commune pour l'entrepreneuriat. De l'organisation de GROW et d'ateliers pratiques aux échanges avec des entrepreneurs expérimentés, en passant par la découverte d'écosystèmes de startups à travers le monde, nous créons les opportunités dont nous aimerions nous-mêmes bénéficier en tant que futurs entrepreneurs.  \nGrâce à votre soutien, nous pouvons continuer à offrir ces opportunités à davantage d'étudiants, développer notre communauté et accompagner la prochaine génération d'entrepreneurs dans ses premiers pas.",
       "style": {
         "alignment": "left",
         "size": "full"
       },
       "type": "rich-text"
+    },
+    {
+      "component": "EcosystemOverview",
+      "props": {
+        "showContact": false
+      },
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "custom-block"
+    },
+    {
+      "content": "# Soutenez notre mission",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "rich-text"
+    },
+    {
+      "content": "Toutes nos actions sont portées par des étudiants qui s'engagent bénévolement et partagent une passion commune pour l'entrepreneuriat. Votre contribution nous aide à continuer de créer des opportunités pour les futurs entrepreneurs et à rendre l'entrepreneuriat accessible à davantage d'étudiants.  \nChaque contribution fait la différence, et nous vous sommes reconnaissants pour votre soutien.",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "rich-text"
+    },
+    {
+      "size": "40px",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "spacer"
+    },
+    {
+      "content": "Bénéficiaire : PionierGarage e.V.  \nIBAN : DE46 6605 0101 0108 1409 55  \nMotif du virement : Spende ohne Zweckbindung PionierGarage e.V.",
+      "style": {
+        "alignment": "left",
+        "size": "full",
+        "className": "rounded bg-black border border-stroke"
+      },
+      "type": "rich-text"
+    },
+    {
+      "size": "40px",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "spacer"
+    },
+    {
+      "content": "Si vous souhaitez obtenir un reçu fiscal pour votre don, veuillez nous contacter à l'adresse [info@pioniergarage.de](mailto:info@pioniergarage.de).",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "rich-text"
+    },
+    {
+      "size": "80px",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "spacer"
     }
   ]
 }
