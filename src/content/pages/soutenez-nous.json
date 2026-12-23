@@ -13,16 +13,16 @@
         "size": "full"
       },
       "titleStyle": {
-        "size": "large",
+        "size": "medium",
         "color": "primary",
         "alignment": "center"
       },
       "type": "hero"
     },
     {
-      "content": "# Ce qui nous anime",
+      "content": "### Ce qui nous anime",
       "style": {
-        "alignment": "center",
+        "alignment": "left",
         "size": "full"
       },
       "type": "rich-text"
@@ -36,59 +36,20 @@
       "type": "rich-text"
     },
     {
-      "gap": "medium",
-      "verticalAlign": "top",
-      "columns": [
-        {
-          "width": "1/4",
-          "blocks": [
-            {
-              "content": "60+  \nStartups",
-              "style": {
-                "alignment": "center",
-                "size": "full"
-              },
-              "type": "rich-text"
-            }
-          ]
-        },
-        {
-          "width": "1/4",
-          "blocks": [
-            {
-              "content": "18  \nAnnées d’engagement",
-              "style": {
-                "alignment": "center",
-                "size": "full"
-              },
-              "type": "rich-text"
-            }
-          ]
-        },
-        {
-          "width": "1/4",
-          "blocks": [
-            {
-              "content": "50+  \nMembres actifs",
-              "style": {
-                "alignment": "center",
-                "size": "full"
-              },
-              "type": "rich-text"
-            }
-          ]
-        }
-      ],
+      "component": "EcosystemOverview",
+      "props": {
+        "showContact": false
+      },
       "style": {
-        "alignment": "center",
+        "alignment": "left",
         "size": "full"
       },
-      "type": "columns"
+      "type": "custom-block"
     },
     {
       "content": "# Soutenez notre mission",
       "style": {
-        "alignment": "center",
+        "alignment": "left",
         "size": "full"
       },
       "type": "rich-text"
@@ -102,12 +63,29 @@
       "type": "rich-text"
     },
     {
-      "content": "> Bénéficiaire : PionierGarage e.V.  \n> IBAN : DE46 6605 0101 0108 1409 55  \n> Motif du virement : Spende ohne Zweckbindung PionierGarage e.V.",
+      "size": "40px",
       "style": {
-        "alignment": "center",
+        "alignment": "left",
         "size": "full"
       },
+      "type": "spacer"
+    },
+    {
+      "content": "Bénéficiaire : PionierGarage e.V.  \nIBAN : DE46 6605 0101 0108 1409 55  \nMotif du virement : Spende ohne Zweckbindung PionierGarage e.V.",
+      "style": {
+        "alignment": "left",
+        "size": "full",
+        "className": "rounded bg-black border border-stroke"
+      },
       "type": "rich-text"
+    },
+    {
+      "size": "40px",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "spacer"
     },
     {
       "content": "Si vous souhaitez obtenir un reçu fiscal pour votre don, veuillez nous contacter à l'adresse [info@pioniergarage.de](mailto:info@pioniergarage.de).",
@@ -116,6 +94,14 @@
         "size": "full"
       },
       "type": "rich-text"
+    },
+    {
+      "size": "80px",
+      "style": {
+        "alignment": "left",
+        "size": "full"
+      },
+      "type": "spacer"
     }
   ]
 }
