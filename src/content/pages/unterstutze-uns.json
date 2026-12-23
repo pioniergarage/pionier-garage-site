@@ -20,7 +20,7 @@
       "type": "hero"
     },
     {
-      "content": "Was uns antreibt",
+      "content": "### Was uns antreibt",
       "style": {
         "alignment": "left",
         "size": "full"
