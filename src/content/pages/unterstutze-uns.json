@@ -5,7 +5,7 @@
   "layout": "../layouts/PageLayout.astro",
   "blocks": [
     {
-      "title": "Investiere in die Gründer von morgen",
+      "title": "Die Gründer von morgen fördern",
       "image": "/src/assets/home_hero_desktop.png",
       "mobileImage": "/src/assets/home_hero_mobile.png",
       "style": {
@@ -14,13 +14,13 @@
       },
       "titleStyle": {
         "size": "large",
-        "color": "accent-pink",
+        "color": "primary",
         "alignment": "center"
       },
       "type": "hero"
     },
     {
-      "content": "# Von der Idee zur Wirklichkeit",
+      "content": "Was uns antreibt",
       "style": {
         "alignment": "center",
         "size": "full"
@@ -28,7 +28,7 @@
       "type": "rich-text"
     },
     {
-      "content": "PionierGarage e.V. wurde 2008 am Karlsruher Institut für Technologie (KIT) gegründet und ist eine studentische Gründungsinitiative, die sich der Förderung der nächsten Generation von Gründerinnen und Gründern widmet.  \nDurch Startup-Wettbewerbe, Workshops, Gründervorträge, internationale Startup-Touren und eine Gemeinschaft ambitionierter Menschen schlagen wir die Brücke zwischen akademischer Ausbildung und gelebtem Unternehmertum.",
+      "content": "Seit 2008 bauen wir am KIT eine Gemeinschaft auf, in der Studierende Unternehmertum entdecken, ihre Ideen ausprobieren und voneinander lernen können.\n\nWir sind selbst Studierende, angetrieben von Neugier, Ehrgeiz und einer gemeinsamen Leidenschaft für Unternehmertum. Ob durch die Organisation von GROW und praxisnahen Workshops, den Austausch mit erfahrenen Gründern oder die Entdeckung internationaler Startup-Ökosysteme – wir schaffen die Möglichkeiten, die wir uns selbst als angehende Gründer wünschen.\n\nMit deiner Unterstützung können wir diese Möglichkeiten noch mehr Studierenden bieten, unsere Gemeinschaft weiterentwickeln und die nächste Generation von Gründern bei ihren ersten Schritten begleiten.",
       "style": {
         "alignment": "left",
         "size": "full"
@@ -69,20 +69,7 @@
           "width": "1/4",
           "blocks": [
             {
-              "content": "50+  \nAktive Mitglieder",
-              "style": {
-                "alignment": "center",
-                "size": "full"
-              },
-              "type": "rich-text"
-            }
-          ]
-        },
-        {
-          "width": "1/4",
-          "blocks": [
-            {
-              "content": "1.000+  \nGROW-Besucher im Jahr 2026",
+              "content": "45+  \nAktive Mitglieder",
               "style": {
                 "alignment": "center",
                 "size": "full"
