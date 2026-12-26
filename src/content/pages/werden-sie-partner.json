@@ -6,24 +6,10 @@
   "layout": "../layouts/PageLayout.astro",
   "blocks": [
     {
-      "type": "section",
-      "header": "Werde Partner",
-      "style": {
-        "alignment": "left",
-        "size": "full"
-      }
-    },
-    {
-      "type": "spacer",
-      "size": "50px",
-      "style": {
-        "alignment": "left",
-        "size": "full"
-      }
-    },
-    {
       "type": "form",
-      "url": "https://tally.so/embed/XxOLrL",
+      "kind": "partner",
+      "heading": "Werde Partner",
+      "intro": "Du möchtest die Gründerszene in Karlsruhe unterstützen? Hinterlasse uns deine Kontaktdaten. Unser Team meldet sich bei dir.",
       "style": {
         "alignment": "center",
         "size": "full"

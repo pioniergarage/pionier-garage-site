@@ -1,3 +1,4 @@
+import DOMPurify from "isomorphic-dompurify";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { formatStartupTaxonomyLabel } from "../../utils/startupTaxonomy";
 import type { StartupDetailData } from "./types";
@@ -108,8 +109,12 @@ function getInitials(name: string): string {
   return parts.map((part) => part.charAt(0).toUpperCase()).join("");
 }
 
+// Descriptions come from an external API, so never render them unsanitized.
 function normalizeRichText(html: string): string {
-  return html
+  return DOMPurify.sanitize(html, {
+    USE_PROFILES: { html: true },
+    FORBID_TAGS: ["style", "form", "input", "button", "select", "textarea"],
+  })
     .replace(/<p>\s*(?:&nbsp;|\u00A0)?\s*<\/p>/gi, "")
     .trim();
 }

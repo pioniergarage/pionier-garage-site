@@ -10,6 +10,9 @@ export interface Props {
     locale?: Locale;
 }
 
+// The ID comes from the URL and ends up in a filter and an API path.
+const STARTUP_ID = /^[A-Za-z0-9_-]+$/;
+
 export default function Startups({ startups, locale = "en" }: Props) {
 
     const [startup, setStartup] = useState<StartupDetailData | undefined>(undefined);
@@ -18,7 +21,7 @@ export default function Startups({ startups, locale = "en" }: Props) {
         const handleHashChange = async () => {
             const id = window.location.hash.slice(1);
 
-            if (!id) {
+            if (!STARTUP_ID.test(id)) {
                 setStartup(undefined);
                 return;
             }
@@ -27,7 +30,7 @@ export default function Startups({ startups, locale = "en" }: Props) {
                 let startup: StartupItem | undefined = undefined;
 
                 try {
-                    startup = await pb.collection<StartupItem>("startups").getFirstListItem(`externalId = "${id}"`);
+                    startup = await pb.collection<StartupItem>("startups").getFirstListItem(pb.filter("externalId = {:id}", { id }));
                     console.log(startup!.name);
                 } catch (err) {
                     // PocketBase throws a 404 error if no record matches the query

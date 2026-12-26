@@ -135,11 +135,13 @@ components:
       - name: style
         component: style
 
-  formBlock: # Note to developers: this does NOT need to expose form fields. This is just an embed point for an existing Tally form.
+  formBlock:
     type: object
-    label: Tally Form Embed
+    label: PG Form
     fields:
-      - { name: url, label: Tally Embed URL, type: string } # An existing Tally form
+      - { name: kind, label: Form, type: select, required: true, options: { values: [contact, partner] } }
+      - { name: heading, label: Heading, type: string, required: true }
+      - { name: intro, label: Introduction, type: text, required: true }
       - name: style
         component: style
 

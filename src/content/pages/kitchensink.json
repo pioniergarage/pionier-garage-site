@@ -54,8 +54,8 @@
       }
     },
     {
-      "type": "form",
-      "url": "https://tally.so/embed/D4X0PX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1",
+      "type": "button",
+      "button": { "text": "View contact form", "link": "/contact" },
       "style": {
         "alignment": "left",
         "size": "full"

@@ -7,7 +7,9 @@
   "blocks": [
     {
       "type": "form",
-      "url": "https://tally.so/embed/XxOLrL",
+      "kind": "partner",
+      "heading": "Become a partner",
+      "intro": "Want to support the startup community in Karlsruhe? Leave your contact details and our team will be in touch.",
       "style": {
         "alignment": "center",
         "size": "full"

@@ -138,7 +138,9 @@ const richTextBlockSchema = z.object({
 
 const formBlockSchema = z.object({
   type: z.literal("form"),
-  url: z.string().optional(),
+  kind: z.enum(["contact", "partner"]),
+  heading: z.string(),
+  intro: z.string(),
   style: styleSchema,
 });
 

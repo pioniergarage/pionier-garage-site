@@ -13,6 +13,9 @@ FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
+ARG PUBLIC_FORM_TAXI_CONTACT
+ARG PUBLIC_FORM_TAXI_PARTNER
+
 # Mount a cache directly into Astro's build cache directory to keep previously optimized images and build artifacts intact across deployments.
 RUN --mount=type=cache,target=/app/node_modules/.astro \
     npm run build

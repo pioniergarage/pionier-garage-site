@@ -5,35 +5,13 @@
   "layout": "../layouts/PageLayout.astro",
   "blocks": [
     {
-      "type": "hero",
-      "title": "Schreib Uns!",
-      "subtitle": "Du möchtest unser Partner werden? Oder du hast einfach noch Fragen an uns? Schreib uns einfach! Wir freuen uns auf dich!",
-      "image": "/src/assets/contact_hero_desktop.png",
-      "mobileImage": "/src/assets/contact_hero_mobile.png",
-      "style": {
-        "alignment": "center",
-        "size": "screen"
-      },
-      "titleStyle": {
-        "size": "medium",
-        "color": "primary",
-        "alignment": "center"
-      }
-    },
-    {
-      "type": "spacer",
-      "size": "20px",
+      "type": "form",
+      "kind": "contact",
+      "heading": "Schreib uns!",
+      "intro": "Du hast eine Frage, möchtest mitmachen oder eine Idee mit uns teilen? Schreib direkt an unseren Vorstand.",
       "style": {
         "alignment": "center",
         "size": "full"
-      }
-    },
-    {
-      "type": "form",
-      "url": "https://tally.so/embed/44GzvO?hideTitle=1&transparentBackground=1&dynamicHeight=1&lang=de",
-      "style": {
-        "alignment": "center",
-        "size": "screen"
       }
     }
   ]
